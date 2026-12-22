@@ -1,0 +1,13 @@
+# Categories with their keys and translations
+
+[original-projects]
+en-au = "Original Projects"
+zh-hans = "原创项目"
+
+[weird-faults]
+en-au = "Weird Faults"
+zh-hans = "奇葩故障"
+
+[everyday-life]
+en-au = "Everyday Life"
+zh-hans = "日常碎片"

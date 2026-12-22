@@ -1,0 +1,25 @@
+# Tags with their keys and translations
+
+[windows]
+en-au = "windows"
+zh-hans = "windows"
+
+[windows-dev]
+en-au = "windows-dev"
+zh-hans = "windows-dev"
+
+[networking]
+en-au = "networking"
+zh-hans = "网络"
+
+[debugging]
+en-au = "debugging"
+zh-hans = "排障"
+
+[ramblings]
+en-au = "rambling"
+zh-hans = "碎碎念"
+
+[personal-project]
+en-au = "personal-project"
+zh-hans = "个人项目"
