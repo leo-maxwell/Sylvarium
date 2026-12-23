@@ -5,7 +5,7 @@ import {
   getPublishedArticles,
   type LocalizedArticle,
 } from "@/lib/articles";
-import { htmlLangByRouteLocale, routeLocales } from "@/i18n/locales";
+import { localeHtmlLang, localeSiteName, routeLocales } from "@/i18n/locales";
 
 export async function getStaticPaths() {
   return (
@@ -31,9 +31,12 @@ const { article } = Astro.props;
 const Content = await getArticleContent(article.slug, article.locale);
 ---
 
-<SiteLayout title={`${article.title} | Sylvarium`} locale={article.locale}>
+<SiteLayout
+  title={`${article.title} | ${localeSiteName[article.locale]}`}
+  locale={article.locale}
+>
   <main class="article-main">
-    <article lang={htmlLangByRouteLocale[article.locale]}>
+    <article lang={localeHtmlLang[article.locale]}>
       <header class="article-header">
         <h1>{article.title}</h1>
         <p>{article.subtitle}</p>

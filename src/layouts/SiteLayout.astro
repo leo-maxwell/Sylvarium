@@ -2,22 +2,38 @@
 import "@/styles/global.css";
 import SiteBanner from "@/components/SiteBanner.astro";
 import NavBar from "@/components/navigation/NavBar.astro";
-import { htmlLangByRouteLocale, type RouteLocale } from "@/i18n/locales";
+import {
+  localeHtmlLang,
+  type RouteLocale,
+  localeSiteName,
+} from "@/i18n/locales";
+import { getLanguageLinks } from "@/i18n/routing";
 
 interface Props {
-  title?: string;
   locale: RouteLocale;
+  title?: string;
 }
 
-// TODO: different title with different language settings
-const { title = "Sylvarium 青枝录", locale } = Astro.props;
+const { locale } = Astro.props;
+const title = Astro.props.title || localeSiteName[locale];
 
-const htmlLang = htmlLangByRouteLocale[locale];
+const htmlLang = localeHtmlLang[locale];
+const language_links = getLanguageLinks(Astro.url.pathname, locale);
 ---
 
 <!doctype html>
 <html lang={htmlLang}>
   <head>
+    <!-- SEO friendly multi-language declaration -->
+    {
+      language_links.map(language_link => (
+        <link
+          rel="alternate"
+          hreflang={language_link.lang}
+          href={new URL(language_link.href, Astro.site)}
+        />
+      ))
+    }
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

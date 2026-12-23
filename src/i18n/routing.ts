@@ -1,16 +1,17 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import {
   routeLocales,
-  htmlLangByRouteLocale,
+  localeHtmlLang,
   localeLabels,
   type RouteLocale,
 } from "./locales"
 
+// get the same link but in other languages
 export function getLanguageLinks(
   pathname: string,
-  currentLocale: RouteLocale
+  locale: RouteLocale
 ) {
-  const prefix = getRelativeLocaleUrl(currentLocale, "");
+  const prefix = getRelativeLocaleUrl(locale, "");
 
   if (!pathname.startsWith(prefix)) {
     throw new Error(`Unexpected locale path: ${pathname}`)
@@ -21,7 +22,7 @@ export function getLanguageLinks(
   return routeLocales.map(locale => ({
     locale,
     label: localeLabels[locale],
-    lang: htmlLangByRouteLocale[locale],
+    lang: localeHtmlLang[locale],
     href: getRelativeLocaleUrl(locale, pagePath),
   }));
 }

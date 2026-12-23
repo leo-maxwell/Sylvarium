@@ -18,7 +18,8 @@ Currently only plain .md is supported. Files with .mdx suffix will not work at t
 - Low coupling, high cohesion
 
 ### i18n subsystem
-
+#### Timezone
+For each language there is a set timezone at build time. For countries with multiple timezones, their mainland's mid-longitude timezone is chosen. For example, for United States it is the mountain timezone, as they have Alaska. For Australia, Adelaide timezone is chosen. It is expected that users from different regions might see different dates.
 
 ### URL infra
 #### Article slugs

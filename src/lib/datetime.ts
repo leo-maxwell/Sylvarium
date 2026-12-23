@@ -1,7 +1,7 @@
-import { localeTimezones, type RouteLocale, htmlLangByRouteLocale } from "@/i18n/locales";
+import { localeTimezones, type RouteLocale, localeHtmlLang } from "@/i18n/locales";
 
 export function formatDate(date: Date, locale: RouteLocale): string {
-  return Intl.DateTimeFormat(htmlLangByRouteLocale[locale], {
+  return Intl.DateTimeFormat(localeHtmlLang[locale], {
     year: "numeric",
     month: "short",
     day: "numeric",

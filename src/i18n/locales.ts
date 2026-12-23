@@ -2,13 +2,6 @@ export const routeLocales = ["en-au", "zh-hans"] as const;
 
 export type RouteLocale = (typeof routeLocales)[number];
 
-export const defaultRouteLocale: RouteLocale = "en-au";
-
-export const htmlLangByRouteLocale = {
-  "en-au": "en-AU",
-  "zh-hans": "zh-Hans",
-} as const satisfies Record<RouteLocale, string>;
-
 export function isRouteLocale(
   locale: string | undefined
 ): locale is RouteLocale {
@@ -25,10 +18,22 @@ export function requireRouteLocale(
   return locale;
 }
 
+export const defaultRouteLocale: RouteLocale = "en-au";
+
 export const localeLabels = {
   "en-au": "English (AU)",
   "zh-hans": "中文 (简体)",
-} satisfies Record<RouteLocale, string>;
+} as const satisfies Record<RouteLocale, string>;
+
+export const localeSiteName = {
+  "en-au": "Sylvarium",
+  "zh-hans": "青枝录",
+} as const satisfies Record<RouteLocale, string>;
+
+export const localeHtmlLang = {
+  "en-au": "en-AU",
+  "zh-hans": "zh-Hans",
+} as const satisfies Record<RouteLocale, string>;
 
 export const localeTimezones = {
   "en-au": "Australia/Adelaide",
@@ -42,4 +47,4 @@ export const localeTimezones = {
   // "mn-mn": "Asia/Ulaanbaatar",
   // "id-id": "Asia/Makassar",
   // "fr-cd": "Africa/Lubumbashi",
-  } satisfies Record<RouteLocale, string>
+  } as const satisfies Record<RouteLocale, string>
