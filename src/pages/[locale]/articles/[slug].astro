@@ -1,46 +1,42 @@
 ---
-import { render } from "astro:content";
-import type { CollectionEntry } from "astro:content";
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { getPublishedArticles } from "@/lib/articles";
-import { routeLocales, type RouteLocale } from "@/i18n/locales";
+import {
+  getArticleContent,
+  getPublishedArticles,
+  type LocalizedArticle,
+} from "@/lib/articles";
+import { htmlLangByRouteLocale, routeLocales } from "@/i18n/locales";
 
 export async function getStaticPaths() {
-  const articles = await getPublishedArticles();
-
-  return routeLocales.flatMap(locale =>
-    articles.map(article => ({
+  return (
+    await Promise.all(routeLocales.map(locale => getPublishedArticles(locale)))
+  )
+    .flat()
+    .map(article => ({
       params: {
-        locale,
-        id: article.id,
+        locale: article.locale,
+        slug: article.slug,
       },
       props: {
         article,
-        locale,
       },
-    }))
-  );
+    }));
 }
 
 interface Props {
-  article: CollectionEntry<"articles">;
-  locale: RouteLocale;
+  article: LocalizedArticle;
 }
 
-const { article, locale } = Astro.props;
-
-const { Content } = await render(article);
+const { article } = Astro.props;
+const Content = await getArticleContent(article.slug, article.locale);
 ---
 
-<!--
-TODO: add multi-language support
--->
-<SiteLayout title={`${article.data.title} | Sylvarium`} locale={locale}>
+<SiteLayout title={`${article.title} | Sylvarium`} locale={article.locale}>
   <main class="article-main">
-    <article lang="zh-Hans">
+    <article lang={htmlLangByRouteLocale[article.locale]}>
       <header class="article-header">
-        <h1>{article.data.title}</h1>
-        <p>{article.data.subtitle}</p>
+        <h1>{article.title}</h1>
+        <p>{article.subtitle}</p>
       </header>
 
       <div class="prose article-body">

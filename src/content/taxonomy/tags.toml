@@ -23,3 +23,19 @@ zh-hans = "碎碎念"
 [personal-project]
 en-au = "personal-project"
 zh-hans = "个人项目"
+
+[shopping]
+en-au = "shopping"
+zh-hans = "购物"
+
+[tinkering]
+en-au = "tinkering"
+zh-hans = "折腾"
+
+[deal-hunting]
+en-au = "deal-hunting"
+zh-hans = "薅羊毛"
+
+[others]
+en-au = "Others"
+zh-hans = "其他"

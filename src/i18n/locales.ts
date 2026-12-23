@@ -29,3 +29,17 @@ export const localeLabels = {
   "en-au": "English (AU)",
   "zh-hans": "中文 (简体)",
 } satisfies Record<RouteLocale, string>;
+
+export const localeTimezones = {
+  "en-au": "Australia/Adelaide",
+  "zh-hans": "Asia/Shanghai",
+  // "en-us": "America/Denver",
+  // "en-ca": "America/Winnipeg",
+  // "es-mx": "America/Mexico_City",
+  // "pt-br": "America/Campo_Grande",
+  // "es-cl": "America/Santiago",
+  // "ru-ru": "Asia/Irkutsk",
+  // "mn-mn": "Asia/Ulaanbaatar",
+  // "id-id": "Asia/Makassar",
+  // "fr-cd": "Africa/Lubumbashi",
+  } satisfies Record<RouteLocale, string>

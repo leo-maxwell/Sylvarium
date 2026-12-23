@@ -11,7 +11,7 @@ interface Props {
 const { locale } = Astro.props;
 const strings = useTranslations(locale);
 
-const articles = await getPublishedArticles();
+const articles = await getPublishedArticles(locale);
 ---
 
 <section id="articles" aria-labelledby="articles-heading">
@@ -23,7 +23,7 @@ const articles = await getPublishedArticles();
     {
       articles.map(article => (
         <li>
-          <ArticleCard article={article} locale={locale} />
+          <ArticleCard article={article} />
         </li>
       ))
     }
