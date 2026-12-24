@@ -2,6 +2,8 @@
 import "@/styles/global.css";
 import SiteBanner from "@/components/SiteBanner.astro";
 import NavBar from "@/components/navigation/NavBar.astro";
+import logo from "@/assets/images/logo/logo.png";
+import { prepareIcon } from "@/lib/images";
 import {
   localeHtmlLang,
   type RouteLocale,
@@ -17,6 +19,12 @@ interface Props {
 const { locale } = Astro.props;
 const title = Astro.props.title || localeSiteName[locale];
 
+// color f3f1eb must match the design token --site-color-page
+const [tabIcon, appleIcon] = await Promise.all([
+  prepareIcon(logo, 48),
+  prepareIcon(logo, 180, "#f3f1eb"),
+]);
+
 const htmlLang = localeHtmlLang[locale];
 const language_links = getLanguageLinks(Astro.url.pathname, locale);
 ---
@@ -24,6 +32,8 @@ const language_links = getLanguageLinks(Astro.url.pathname, locale);
 <!doctype html>
 <html lang={htmlLang}>
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- SEO friendly multi-language declaration -->
     {
       language_links.map(language_link => (
@@ -34,13 +44,18 @@ const language_links = getLanguageLinks(Astro.url.pathname, locale);
         />
       ))
     }
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes={tabIcon.sizes}
+      href={tabIcon.src}
+    />
+    <link rel="apple-touch-icon" sizes={appleIcon.sizes} href={appleIcon.src} />
     <title>{title}</title>
   </head>
 
   <body>
-    <SiteBanner />
+    <SiteBanner locale={locale} />
     <NavBar locale={locale} />
     <slot />
   </body>

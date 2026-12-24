@@ -1,4 +1,9 @@
 ---
+import {
+  localeHtmlLang,
+  localeSiteName,
+  type RouteLocale,
+} from "@/i18n/locales";
 import { prepareBannerImage } from "@/lib/images";
 import landscape from "@/assets/images/banner/home-landscape.png";
 import compactLandscape from "@/assets/images/banner/home-compact-landscape.png";
@@ -9,6 +14,12 @@ const [normalImage, compactImage, narrowImage] = await Promise.all([
   prepareBannerImage(compactLandscape),
   prepareBannerImage(narrowLandscape),
 ]);
+
+interface Props {
+  locale: RouteLocale;
+}
+
+const locale: RouteLocale = Astro.props.locale;
 ---
 
 <!--
@@ -46,8 +57,9 @@ TODO: shadow improvement: use visually smooth gradient transition, refer to Goog
   <div class="banner-content">
     <div class="banner-frost" aria-hidden="true"></div>
 
-    <p class="banner-name-zh" lang="zh-Hans">青枝录</p>
-    <p class="banner-name-en" lang="en">Sylvarium</p>
+    <p class="banner-name-i18n" lang={localeHtmlLang[locale]}>
+      {localeSiteName[locale]}
+    </p>
   </div>
 </header>
 
@@ -103,24 +115,12 @@ TODO: shadow improvement: use visually smooth gradient transition, refer to Goog
 
     color: var(--site-color-text);
   }
-  .banner-name-en {
-    position: relative;
-    z-index: 1;
-    margin-block: 0 var(--sitebanner-enname-margin-block-end);
-    margin-inline: var(--sitebanner-enname-margin-inline) 0;
-    font-family: var(--font-sans-secondary);
-    font-size: var(--sitebanner-enname-font-size);
-    letter-spacing: 0.18rem;
-    text-shadow:
-      0 1px 2px rgb(20 30 25 / 0.14),
-      0 4px 12px rgb(20 30 25 / 0.08);
-  }
-  .banner-name-zh {
+  .banner-name-i18n {
     position: relative;
     z-index: 1;
     margin: 0;
     font-family: var(--font-sans-secondary);
-    font-size: var(--sitebanner-zhname-font-size);
+    font-size: var(--sitebanner-name-font-size);
     font-weight: 400;
     line-height: 1.2;
     letter-spacing: 0.1rem;

@@ -14,3 +14,18 @@ export async function prepareBannerImage(source: ImageMetadata) {
     type: "image/webp",
   };
 }
+
+export async function prepareIcon(
+  source: ImageMetadata,
+  size: number,
+  background?: string
+) {
+  const image = await getImage({
+    src: source,
+    width: size,
+    height: size,
+    format: "png",
+    background,
+  });
+  return { src: image.src, sizes: `${size}x${size}` };
+}
