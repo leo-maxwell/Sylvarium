@@ -35,6 +35,11 @@ export const localeHtmlLang = {
   "zh-hans": "zh-Hans",
 } as const satisfies Record<RouteLocale, string>;
 
+export const localeISOCodes = {
+  "en-au": "en_AU",
+  "zh-hans": "zh_CN",
+} as const satisfies Record<RouteLocale, string>;
+
 export const localeTimezones = {
   "en-au": "Australia/Adelaide",
   "zh-hans": "Asia/Shanghai",
@@ -47,4 +52,9 @@ export const localeTimezones = {
   // "mn-mn": "Asia/Ulaanbaatar",
   // "id-id": "Asia/Makassar",
   // "fr-cd": "Africa/Lubumbashi",
-  } as const satisfies Record<RouteLocale, string>
+} as const satisfies Record<RouteLocale, string>
+
+export const localeSiteDescription = {
+  "en-au": "Sylvarium, personal blog of Leo Maxwell",
+  "zh-hans": "青枝录，Leo Maxwell 的个人博客",
+} as const satisfies Record<RouteLocale, string>;

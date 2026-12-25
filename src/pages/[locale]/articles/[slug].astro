@@ -34,6 +34,8 @@ const Content = await getArticleContent(article.slug, article.locale);
 <SiteLayout
   title={`${article.title} | ${localeSiteName[article.locale]}`}
   locale={article.locale}
+  previewTitle={`${article.title} | ${localeSiteName[article.locale]}`}
+  previewType="article"
 >
   <main class="article-main">
     <article lang={localeHtmlLang[article.locale]}>
